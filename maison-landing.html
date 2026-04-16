@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison — Home Living</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0EA;
+  --warm-white: #FDFBF7;
+  --sand: #E8DFD3;
+  --taupe: #C4B6A4;
+  --brown: #8B7355;
+  --dark-brown: #5C4A32;
+  --espresso: #3A2E22;
+  --rust: #B85C38;
+  --terracotta: #C4704A;
+  --olive: #7A7A5A;
+  --text: #2C2418;
+  --text-light: #6B5E4F;
+  --border: #E0D6CA;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── UTILITIES ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ── HEADER / NAV ── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+}
+header nav { display: flex; gap: 32px; }
+header nav a {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+header nav a:hover { color: var(--rust); }
+.header-icons { display: flex; gap: 18px; align-items: center; }
+.header-icons svg { width: 20px; height: 20px; stroke: var(--text); cursor: pointer; transition: stroke 0.2s; }
+.header-icons svg:hover { stroke: var(--rust); }
+.cart-badge {
+  position: relative;
+}
+.cart-badge::after {
+  content: '2'; position: absolute; top: -6px; right: -8px;
+  background: var(--rust); color: #fff; font-size: 0.6rem;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 500;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 520px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #5C4A32 0%, #8B7355 50%, #A08968 100%);
+}
+.hero-image {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&q=80') center/cover;
+  opacity: 0.55;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 80px 40px;
+  color: #fff;
+}
+.hero-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 3.5rem;
+  line-height: 1.1;
+  max-width: 420px;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.hero p {
+  font-size: 1rem;
+  max-width: 360px;
+  opacity: 0.85;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+.btn-primary {
+  display: inline-block;
+  background: #fff; color: var(--espresso);
+  padding: 14px 36px;
+  font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.03em;
+  border: none; cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--cream); transform: translateY(-1px); }
+.hero-badge-row {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  display: flex; justify-content: center; gap: 64px;
+  padding: 18px 40px;
+}
+.hero-badge {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.78rem; color: var(--text);
+}
+.hero-badge strong { font-weight: 500; font-size: 0.82rem; }
+.hero-badge span { color: var(--text-light); font-weight: 300; }
+
+/* ── COLLECTION / PRODUCT GRID ── */
+.collection-section { padding: 80px 0; }
+.section-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 40px;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; font-weight: 400;
+}
+.section-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.filter-tabs { display: flex; gap: 8px; }
+.filter-tab {
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+  border-radius: 24px;
+}
+.filter-tab.active, .filter-tab:hover {
+  background: var(--espresso); color: #fff; border-color: var(--espresso);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--cream);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(60,40,20,0.1);
+}
+.product-img {
+  aspect-ratio: 1/1;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.product-img .wishlist {
+  position: absolute; top: 12px; right: 12px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: none;
+}
+.product-img .wishlist:hover { transform: scale(1.1); }
+.product-img .wishlist svg { width: 16px; height: 16px; stroke: var(--text); fill: none; }
+.product-info { padding: 16px; }
+.product-name {
+  font-size: 0.88rem; font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.product-stars { display: flex; gap: 2px; margin-bottom: 8px; }
+.product-stars svg { width: 12px; height: 12px; fill: var(--brown); }
+.product-price {
+  font-size: 1rem; font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 12px;
+}
+.product-price .old-price {
+  text-decoration: line-through;
+  color: var(--taupe);
+  font-weight: 300;
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+.btn-add {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-add:hover { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+.product-tag {
+  position: absolute; top: 12px; left: 12px;
+  padding: 4px 10px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 3px;
+}
+.tag-bestseller { background: var(--rust); color: #fff; }
+.tag-new { background: var(--olive); color: #fff; }
+.tag-sale { background: var(--terracotta); color: #fff; }
+
+/* ── VIEW ALL BUTTON ── */
+.view-all-row { text-align: center; margin-top: 40px; }
+.btn-outline {
+  display: inline-block;
+  padding: 14px 48px;
+  border: 1px solid var(--espresso);
+  color: var(--espresso);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  background: transparent;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-outline:hover { background: var(--espresso); color: #fff; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--espresso);
+  color: #fff;
+  display: flex; justify-content: center; gap: 64px;
+  padding: 22px 40px;
+}
+.trust-item { text-align: center; }
+.trust-item strong { font-size: 0.82rem; font-weight: 500; display: block; }
+.trust-item span { font-size: 0.72rem; opacity: 0.7; font-weight: 300; }
+
+/* ── SHOP BY ROOM ── */
+.rooms-section { padding: 80px 0; }
+.room-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.room-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+}
+.room-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+.room-card:hover img { transform: scale(1.05); }
+.room-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.65));
+  padding: 24px 20px;
+  color: #fff;
+}
+.room-overlay h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; font-weight: 400; }
+.room-overlay span { font-size: 0.75rem; opacity: 0.8; font-weight: 300; }
+
+/* ── SUSTAINABILITY ── */
+.sustainability {
+  margin: 40px 0;
+  background: var(--sand);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+}
+.sustainability-text { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; }
+.sustainability-text .section-subtitle { color: var(--brown); }
+.sustainability-text h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.4rem; line-height: 1.15;
+  margin-bottom: 20px; font-weight: 400;
+}
+.sustainability-text p {
+  color: var(--text-light); font-size: 0.92rem;
+  line-height: 1.7; margin-bottom: 28px; max-width: 380px;
+  font-weight: 300;
+}
+.btn-dark {
+  display: inline-block;
+  background: var(--espresso); color: #fff;
+  padding: 14px 36px;
+  font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.03em;
+  border: none; cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  width: fit-content;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-dark:hover { background: var(--dark-brown); }
+.sustainability-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 24px 24px 24px 0;
+}
+.sustainability-images img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
+}
+.sustainability-images img:first-child {
+  grid-row: 1 / -1;
+}
+
+/* ── BESTSELLERS ── */
+.bestsellers-section { padding: 80px 0; }
+
+/* ── REVIEWS ── */
+.reviews-section {
+  padding: 80px 0;
+  background: var(--cream);
+}
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+.review-card {
+  background: var(--warm-white);
+  padding: 32px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(60,40,20,0.04);
+}
+.review-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+.review-stars svg { width: 14px; height: 14px; fill: var(--rust); }
+.review-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin-bottom: 20px;
+  font-style: italic;
+  font-weight: 300;
+}
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 500; color: #fff;
+}
+.review-author-info strong { font-size: 0.85rem; font-weight: 500; display: block; }
+.review-author-info span { font-size: 0.75rem; color: var(--text-light); font-weight: 300; }
+
+/* ── NEWSLETTER ── */
+.newsletter {
+  padding: 72px 0;
+  text-align: center;
+  background: var(--espresso);
+  color: #fff;
+}
+.newsletter h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; font-weight: 400;
+  margin-bottom: 12px;
+}
+.newsletter p {
+  font-size: 0.9rem; opacity: 0.75;
+  max-width: 480px; margin: 0 auto 32px;
+  font-weight: 300;
+}
+.newsletter-form {
+  display: flex; gap: 0; max-width: 440px; margin: 0 auto;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.newsletter-form input {
+  flex: 1; padding: 14px 20px;
+  border: none; outline: none;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.45); }
+.newsletter-form button {
+  padding: 14px 28px;
+  background: var(--rust);
+  color: #fff; border: none;
+  font-size: 0.85rem; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.newsletter-form button:hover { background: var(--terracotta); }
+.newsletter-legal {
+  font-size: 0.7rem; opacity: 0.45;
+  margin-top: 14px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--cream);
+  padding: 56px 40px 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-brand .logo { margin-bottom: 12px; }
+.footer-brand p { font-size: 0.8rem; color: var(--text-light); line-height: 1.6; max-width: 240px; font-weight: 300; }
+.footer-col h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--text);
+  font-weight: 500;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-bottom: 10px;
+  font-weight: 300;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--rust); }
+.footer-bottom {
+  max-width: 1200px; margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-weight: 300;
+}
+.footer-bottom a { color: var(--text-light); text-decoration: none; }
+.footer-bottom a:hover { color: var(--rust); }
+.footer-links { display: flex; gap: 24px; }
+.social-links { display: flex; gap: 12px; margin-top: 16px; }
+.social-links a {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.social-links a:hover { background: var(--espresso); border-color: var(--espresso); }
+.social-links a:hover svg { stroke: #fff; }
+.social-links svg { width: 14px; height: 14px; stroke: var(--text-light); fill: none; }
+
+.payment-badges { display: flex; gap: 8px; margin-top: 16px; }
+.payment-badge {
+  padding: 4px 12px;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+.hero-content .hero-label { animation: fadeInUp 0.6s ease 0.2s forwards; opacity: 0; }
+.hero-content h1 { animation: fadeInUp 0.6s ease 0.35s forwards; opacity: 0; }
+.hero-content p { animation: fadeInUp 0.6s ease 0.5s forwards; opacity: 0; }
+.hero-content .btn-primary { animation: fadeInUp 0.6s ease 0.65s forwards; opacity: 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .product-grid, .room-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+  .sustainability { grid-template-columns: 1fr; }
+  .sustainability-images { display: none; }
+  .hero h1 { font-size: 2.4rem; }
+  .hero-badge-row { gap: 24px; flex-wrap: wrap; }
+  header nav { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .trust-bar { gap: 24px; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo">Maison</div>
+  <nav>
+    <a href="#">Living</a>
+    <a href="#">Kitchen</a>
+    <a href="#">Decor</a>
+    <a href="#">Sale</a>
+  </nav>
+  <div class="header-icons">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span class="cart-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </span>
+  </div>
+</header>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-image"></div>
+  <div class="hero-content">
+    <div class="hero-label">New Collection</div>
+    <h1>Cozy Home Textiles</h1>
+    <p>Style your living room with warmth and character. Thoughtfully crafted for modern homes.</p>
+    <a href="#" class="btn-primary">Shop Now</a>
+  </div>
+  <div class="hero-badge-row">
+    <div class="hero-badge"><strong>Free Shipping</strong><span>On all orders over $150</span></div>
+    <div class="hero-badge"><strong>30-Day Returns</strong><span>No questions asked</span></div>
+    <div class="hero-badge"><strong>Sustainably Sourced</strong><span>Natural materials only</span></div>
+    <div class="hero-badge"><strong>Handcrafted Quality</strong><span>Made by skilled artisans</span></div>
+  </div>
+</section>
+
+<!-- ════ THE HYGGE COLLECTION ════ -->
+<section class="collection-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-subtitle">Curated for you</div>
+        <h2 class="section-title">The Hygge Collection</h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active">All Items</button>
+        <button class="filter-tab">Cozy Home</button>
+        <button class="filter-tab">Kitchen</button>
+        <button class="filter-tab">Decor</button>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card animate-in delay-1">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Ember Armchair</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.7</span></div>
+          <div class="product-price">$849.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card animate-in delay-2">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1617806118233-18e1de247200?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Oak Dining Table</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.7</span></div>
+          <div class="product-price">$620.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card animate-in delay-3">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Linen Throw Blanket</div>
+          <div class="product-stars">★★★★☆ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.5</span></div>
+          <div class="product-price">$85.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="product-card animate-in delay-4">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Linen Throw Blanket</div>
+          <div class="product-stars">★★★★☆ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.3</span></div>
+          <div class="product-price">$85.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="product-grid" style="margin-top: 24px;">
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1634712282287-14ed57b9cc89?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Walnut Side Table</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.8</span></div>
+          <div class="product-price">$340.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Bouclé Accent Chair</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.9</span></div>
+          <div class="product-price">$695.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://unsplash.com/photos/white-and-brown-ceramic-vase-R0qthXq3jec')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Ceramic Vase Set</div>
+          <div class="product-stars">★★★★☆ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.4</span></div>
+          <div class="product-price">$145.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Linen Cushion Cover</div>
+          <div class="product-stars">★★★★☆ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.2</span></div>
+          <div class="product-price">$48.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all-row">
+      <button class="btn-outline">View All Products</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TRUST BAR ════ -->
+<div class="trust-bar">
+  <div class="trust-item"><strong>Free Shipping</strong><span>On all orders over $150</span></div>
+  <div class="trust-item"><strong>30-Day Returns</strong><span>No questions asked</span></div>
+  <div class="trust-item"><strong>Sustainably Sourced</strong><span>Natural materials only</span></div>
+  <div class="trust-item"><strong>Handcrafted Quality</strong><span>Made by skilled artisans</span></div>
+</div>
+
+<!-- ════ SHOP BY ROOM ════ -->
+<section class="rooms-section">
+  <div class="container">
+    <div class="section-subtitle">Shop by Room</div>
+    <h2 class="section-title" style="margin-bottom: 8px;">Find Your Perfect Space</h2>
+    <p style="color: var(--text-light); margin-bottom: 40px; font-weight: 300;">Curated collections for every room in your home</p>
+
+    <div class="room-grid">
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=80" alt="Living Room">
+        <div class="room-overlay">
+          <h3>Living Room</h3>
+          <span>48 products</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen & Dining">
+        <div class="room-overlay">
+          <h3>Kitchen & Dining</h3>
+          <span>42 products</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=500&q=80" alt="Home Decor">
+        <div class="room-overlay">
+          <h3>Home Decor</h3>
+          <span>94 products</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=500&q=80" alt="Bedroom">
+        <div class="room-overlay">
+          <h3>Bedroom</h3>
+          <span>37 products</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SUSTAINABILITY ════ -->
+<section class="container">
+  <div class="sustainability">
+    <div class="sustainability-text">
+      <div class="section-subtitle">Sustainability</div>
+      <h2>Made with<br>the Earth in Mind</h2>
+      <p>Every Maison piece is crafted from responsibly sourced natural materials. We partner with artisans who share our commitment to slow, intentional design.</p>
+      <button class="btn-dark">Our Story</button>
+    </div>
+    <div class="sustainability-images">
+      <img src="https://images.unsplash.com/photo-1616627561950-9f746e330187?w=500&q=80" alt="Sustainable craftsmanship">
+      <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80" alt="Natural materials">
+      <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=400&q=80" alt="Artisan workshop">
+    </div>
+  </div>
+</section>
+
+<!-- ════ BESTSELLERS ════ -->
+<section class="bestsellers-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-subtitle">Fan Favourites</div>
+        <h2 class="section-title">Bestsellers This Season</h2>
+      </div>
+      <a href="#" style="color: var(--rust); font-size: 0.85rem; text-decoration: none; font-weight: 500;">View All →</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=500&q=80')">
+          <span class="product-tag tag-bestseller">Bestseller</span>
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Nordic Sofa — 3 Seater</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.9</span></div>
+          <div class="product-price">$1,249.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1565191999001-551c187427bb?w=500&q=80')">
+          <span class="product-tag tag-new">New</span>
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pedestal Side Table</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.8</span></div>
+          <div class="product-price">$280.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1507473885765-e6ed057ab6fe?w=500&q=80')">
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Arc Floor Lamp</div>
+          <div class="product-stars">★★★★☆ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.7</span></div>
+          <div class="product-price">$320.00</div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600166898405-da9535204843?w=500&q=80')">
+          <span class="product-tag tag-sale">Sale</span>
+          <button class="wishlist"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Woven Jute Rug 2×3m</div>
+          <div class="product-stars">★★★★★ <span style="font-size:0.72rem;color:var(--text-light);margin-left:4px">4.6</span></div>
+          <div class="product-price">$420.00 <span class="old-price">$560.00</span></div>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ REVIEWS ════ -->
+<section class="reviews-section">
+  <div class="container" style="text-align: center;">
+    <div class="section-subtitle">Customer Stories</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="reviews-grid" style="text-align: left;">
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+        </div>
+        <p class="review-text">"My living room feels completely transformed. The Ember Armchair is even more beautiful in person — the craftsmanship is outstanding."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--rust);">SL</div>
+          <div class="review-author-info">
+            <strong>Sarah L.</strong>
+            <span>Interior Designer, London</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+        </div>
+        <p class="review-text">"Fast delivery, impeccable packaging, and the quality exceeded my expectations. The oak dining table is a true heirloom piece."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--olive);">MK</div>
+          <div class="review-author-info">
+            <strong>Marcus K.</strong>
+            <span>Architect, Copenhagen</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.28 5.23 15.71l.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
+        </div>
+        <p class="review-text">"I ordered the linen throw and ceramic vase set — both are gorgeous. Maison is my go-to for everything home now. Couldn't be happier."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background: var(--brown);">PT</div>
+          <div class="review-author-info">
+            <strong>Priya T.</strong>
+            <span>Stylist, Amsterdam</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ NEWSLETTER ════ -->
+<section class="newsletter">
+  <div class="container">
+    <h2>Join the Maison Family</h2>
+    <p>Get 10% off your first order plus early access to new collections, styling tips, and exclusive offers.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe</button>
+    </div>
+    <div class="newsletter-legal">By signing up you agree to our Privacy Policy. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Maison</div>
+      <p>Thoughtfully crafted home furnishings for the modern, conscious home. Designed to last, made to love.</p>
+      <div class="social-links">
+        <a href="#"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Living Room</a>
+      <a href="#">Kitchen & Dining</a>
+      <a href="#">Bedroom</a>
+      <a href="#">Home Decor</a>
+      <a href="#">Sale Items</a>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <a href="#">Track My Order</a>
+      <a href="#">Returns & Exchanges</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Care Instructions</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">Our Story</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">hello@maison.co</a>
+      <a href="#">+44 20 7946 0958</a>
+      <a href="#" style="margin-top: 4px;">Mon–Fri, 9am–6pm GMT</a>
+      <div class="payment-badges">
+        <span class="payment-badge">Visa</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PayPal</span>
+        <span class="payment-badge">Klarna</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Maison Home Living. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Settings</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.product-card, .room-card, .review-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// Filter tab interaction
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
